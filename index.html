@@ -40,6 +40,36 @@ button:not([disabled]):active{transform:scale(.96)}
 .muted{color:var(--soft)}.sm{font-size:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:300px){.main .b,.main .g{padding-inline:8px;font-size:15px}}
+.outils{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.outils button{display:grid;gap:4px;align-content:start;justify-items:start;text-align:start;padding:14px 12px;border-radius:22px;background:var(--p1);border:1.5px solid var(--line);box-shadow:var(--ombre);min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.outils svg{width:26px;height:26px;color:var(--btn);margin-bottom:4px}
+.outils b{font-size:15px;line-height:1.25;font-weight:600}
+.outils small{font-size:13px;line-height:1.35;color:var(--soft)}
+@media(max-width:379px){.outils{grid-template-columns:1fr}.outils button{grid-template-columns:34px 1fr;column-gap:10px}.outils svg{grid-row:span 2;margin:0}}
+.forme{display:grid;gap:8px;margin:0}
+.forme div{display:grid;grid-template-columns:minmax(96px,.8fr) 2fr;gap:12px;padding:12px 14px;border-radius:16px;background:var(--zone)}
+.forme dt{color:var(--soft);font-size:14px;line-height:1.5}
+.forme dd{margin:0;overflow-wrap:anywhere}
+.piege{display:grid;gap:6px;padding:14px 16px}
+.piege s{color:var(--soft);text-decoration-thickness:2px;text-decoration-color:var(--h-ko,#d92d43)}
+.v3{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow-wrap:anywhere}
+.v3 span{font-weight:500}
+.lg{text-align:start}
+[dir=rtl] .lg{text-align:right}
+.pts{display:flex;gap:6px}
+.pts i{width:26px;height:6px;border-radius:4px;background:var(--track)}
+.pts .on{background:var(--ok)}
+.ret{display:grid;justify-items:start;gap:2px;padding-top:8px;border-top:1px solid var(--line)}
+.ret b{font-weight:500;font-size:15px;color:var(--soft)}
+.sait1{font-weight:600;font-size:18px;line-height:1.4}
+.jal{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px}
+.jal>div{display:grid;gap:6px;justify-items:start;padding:14px}
+.jal i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--ok);background:radial-gradient(closest-side,var(--p1) 80%,transparent 82%),conic-gradient(var(--ok) calc(var(--p)*1%),var(--track) 0)}
+.jal b{font-size:15px;font-weight:600;line-height:1.3}
+.jal small{color:var(--soft);font-size:13px}
+.seg.quatre{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}
+.seg.quatre button{padding-inline:6px}
 </style>
 </head>
 <body>
@@ -100,7 +130,8 @@ input{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14
 .big{font-size:clamp(20px,5vw,26px);line-height:1.4;font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}.chips button{animation:pop .25s var(--e);border:1.5px solid var(--line);padding:8px 16px}
 .slot{min-height:64px;border-bottom:2px solid var(--line);padding-bottom:8px}.slot button{background:var(--zone)}
-.fb{border-radius:16px;padding:16px 18px;background:var(--zone);display:grid;gap:4px;animation:monte .35s var(--e)}.fb.ok h3{color:var(--ok)}.fb.ko h3{color:var(--ko)}
+.fb{border-radius:16px;padding:16px 18px;background:var(--zone);display:grid;gap:4px;animation:monte .35s var(--e)}.fb h2{font-size:17px;font-weight:600}
+.fb.ok h2{color:var(--ok)}.fb.ko h2{color:var(--ko)}
 .mic{width:88px;height:88px;border-radius:50%;background:var(--sun);color:var(--onsun);display:grid;place-items:center;margin-inline:auto}.mic svg{width:36px;height:36px}
 .mic.on{animation:p 1.2s infinite}@keyframes p{50%{box-shadow:0 0 0 16px color-mix(in srgb,var(--sun) 22%,transparent)}}
 .heard span{padding-inline-end:.3em}.heard .y{color:var(--ok)}.heard .n{color:var(--ko);text-decoration:underline}
@@ -208,19 +239,7 @@ a.b{display:grid;place-items:center;text-align:center;text-decoration:none}a.wa{
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="natif.js"></script>
 <script src="theme.js"></script>
-<script src="cours-a1.js"></script>
-<script src="cours-a1-m2.js"></script>
-<script src="cours-a2.js"></script>
-<script src="cours-a2-m2.js"></script>
-<script src="cours-b.js"></script>
-<script src="cours-c.js"></script>
-<script src="cours-medical.js"></script>
-<script src="cours-metiers.js"></script>
-<script src="cours-dev.js"></script>
-<script src="situations.js"></script>
-<script src="ecouter.js"></script>
-<script src="sujets.js"></script>
-<script src="textes.js"></script>
+<script src="contenu.js"></script>
 <script src="correcteur.js"></script>
 <script src="stats.js"></script>
 <script src="installer.js"></script>
