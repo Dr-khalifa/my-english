@@ -64,6 +64,7 @@ const U = {
   profil: ['Mon profil', 'ملفي'], langue: ['Langue des explications', 'لغة الشرح'], retest: ['Refaire le test de niveau', 'إعادة اختبار المستوى'], effacer: ['Effacer ma progression', 'حذف تقدمي'], sur: ['Tout effacer ? Vos résultats seront perdus.', 'حذف كل شيء؟ ستفقد نتائجك.'], oui: ['Oui, effacer', 'نعم، احذف'], non: ['Annuler', 'إلغاء'],
   resultat: ['Résultats', 'النتائج'], aucun: ['Pas encore de résultat.', 'لا توجد نتائج بعد.'], prive: ['Votre progression est personnelle : les autres utilisateurs ne la voient pas.', 'تقدمك خاص بك ولا يراه المستخدمون الآخرون.'],
   bientot: ['La classe {n} est en préparation. En attendant, vérifiez vos bases avec les examens A1 et A2 ou suivez l’anglais médical.', 'الصف {n} قيد الإعداد. يمكنك الآن التحقق من أساسياتك بامتحانات A1 وA2 أو متابعة الإنجليزية الطبية.'],
+  stL: ['Les visites sont comptées de façon anonyme.', 'تُحصى الزيارات دون معرفة هوية أحد.'], stN: ['Ne pas me compter', 'لا تحسبني'], stO: ['Me compter', 'احسبني'],
   essai: ['Version d’essai. Les cours et leur traduction arabe restent à relire par un enseignant.', 'نسخة تجريبية. الدروس وترجمتها العربية بحاجة إلى مراجعة من معلم.'],
   resExpl: ['Niveaux réussis au test :', 'المستويات التي نجحت فيها:'], aucunNiv: ['Vous commencez par les bases, c’est le bon départ.', 'ستبدأ بالأساسيات، وهذه بداية جيدة.'], etape: ['Question', 'سؤال']
 };
@@ -474,7 +475,7 @@ const VUES = {
     <section class="verre" style="display:grid;gap:14px"><h2 style="font-size:18px">${t('rappel')}</h2><p class="muted sm">${t('rappelS')}</p><div class="seg" style="align-items:end"><div><label for="hr">${t('heure')}</label><input id="hr" type="time" value="${esc(V.hr || '19:00')}"></div><button class="b" data-a="rappel">${t('rappelGo')}</button></div></section>
     ${SITE && !matchMedia('(display-mode:standalone)').matches ? `<section class="verre" style="display:grid;gap:12px"><h2 style="font-size:18px">${t('installer')}</h2>${invite ? `<button class="b" data-a="installe">${t('installer')}</button>` : `<p class="muted">${t('instIos')}</p>`}</section>` : ''}
     <section class="verre" style="display:grid;gap:22px"><h2 style="font-size:18px">${t('reglages')}</h2><div class="row"><button class="g" data-a="va" data-x="themes">${t('apparence')}</button><button class="g" data-a="va" data-x="partage">${t('partage')}</button></div><div><div class="lab">${t('bruits')}</div><div class="seg">${[1, 0].map(v => `<button data-a="bruits" data-x="${v}" aria-pressed="${P.bruits === v}">${t(v ? 'oui1' : 'non1')}</button>`).join('')}</div></div><div><label for="nom">${t('prenom')}</label><input id="nom" value="${esc(P.nom)}" maxlength="40"></div><div><div class="lab">${t('langue')}</div>${seg('lang', [['fr', 'Français'], ['ar', 'العربية']])}</div><div><div class="lab">${t('but')}</div>${seg('but', [['general', t('general')], ['medical', t('medical')], ['pro', t('pro')]])}</div>
-    ${V.sur ? `<div class="note" style="display:grid;gap:12px"><p>${t(P.pid ? 'retirerSur' : 'sur')}</p><div class="row"><button class="b" data-a="efface">${t('oui')}</button><button class="g" data-a="va" data-x="profil">${t('non')}</button></div></div>` : `<div class="row"><button class="g" data-a="test">${t('retest')}</button><button class="g" data-a="sur">${t(P.pid ? 'retirer' : 'effacer')}</button></div>`}<p class="muted sm">${t('prive')}</p></section></div>${nav('moi')}`;
+    ${V.sur ? `<div class="note" style="display:grid;gap:12px"><p>${t(P.pid ? 'retirerSur' : 'sur')}</p><div class="row"><button class="b" data-a="efface">${t('oui')}</button><button class="g" data-a="va" data-x="profil">${t('non')}</button></div></div>` : `<div class="row"><button class="g" data-a="test">${t('retest')}</button><button class="g" data-a="sur">${t(P.pid ? 'retirer' : 'effacer')}</button></div>`}<p class="muted sm">${t('prive')}${STATS.actif ? ` ${t('stL')} <button class="lienp" data-a="stats" data-x="${STATS.oui() ? 0 : 1}">${t(STATS.oui() ? 'stN' : 'stO')}</button>` : ''}</p></section></div>${nav('moi')}`;
   }
 };
 const dess = (d, p = '') => `<svg ${p} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -537,6 +538,7 @@ const eclats = (e, n = 14) => { // petite gerbe de lumière sur une bonne répon
   for (let i = 0; i < n; i++) { const d = document.createElement('i'), a = Math.PI * 2 * i / n, l = 60 + Math.random() * 70; d.className = 'eclat'; d.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;background:${C[i % 3]}`; document.body.append(d); d.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * l * 1.6}px,${Math.sin(a) * l}px) scale(.2)`, opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = () => d.remove(); }
 };
 let navP = null;
+const vue = () => STATS.page(V.v === 'accueil' ? (P.niv ? onglet : 'bienvenue') : V.v);
 const rendu = neuve => {
   app.className = neuve ? 'neuf' + (/quiz|oral|cartes|lecon|sons|texte/.test(V.v) ? ' q' : '') : '';
   poseTheme(P.theme); app.style.setProperty('--z', [1, 1.12, 1.25][P.taille] || 1); document.documentElement.lang = P.lang; document.documentElement.dir = P.lang === 'ar' ? 'rtl' : 'ltr';
@@ -547,7 +549,7 @@ const rendu = neuve => {
   if (V.v === 'partage') imagePartage().then(c => { const i = $('#pimg'); if (i) i.src = c.toDataURL('image/png'); }).catch(() => {});
   anime(neuve);
   if (V.v === 'cert' && $('#cimg')) dessine().then(c => { const i = $('#cimg'); if (i && V.v === 'cert') i.src = c.toDataURL('image/png'); const b = $('#cdl'); if (b) b.hidden = !dl && !SITE; });
-  if (neuve) { scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }); }
+  if (neuve) { vue(); scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }); }
 };
 const va = (v, x = {}) => { silence(); V = { v, ...x }; rendu(true); };
 
@@ -632,6 +634,7 @@ const A = {
     ecouteVoix(b, alt => { const E = SITUATIONS.find(s => s.id === V.id).e[V.i][3]; let best = [0, -1]; E.forEach((c, i) => alt.forEach(a => { const r = compare(c[1], a).r; if (r > best[0]) best = [r, i]; })); best[0] >= .6 ? A.dis(best[1]) : (rendu(), toast(t('pasCompris'))); });
   },
   // révision
+  stats(x) { STATS.choix(x === '1'); rendu(); },
   sujet: x => va('sujet', { id: x }),
   sujO(x) { V.o = x; rendu(); },
   texte(x) { const [id, n] = x.split(':'); va('texte', { id, n: +n, tr: 0 }); },
@@ -740,7 +743,7 @@ app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 
 
 // ---------- démarrage ----------
 try { const d = lire(CLE); if (d) P = assaini(d); else if (/^ar/i.test(navigator.language)) P.lang = 'ar'; famFusion(lire(famCle())); } catch {}
-const start = d => { if (!d?.V) try { d = JSON.parse(sessionStorage.getItem('sahel-vue')); } catch {} const v = d?.V; if (['jour', 'parler', 'sujets', 'cours'].includes(d?.o)) onglet = d.o; if (v && VUES[v.v] && (P.niv || /quiz|scene|inscription|themes/.test(v.v))) V = v; if (V.v === 'jeu') V = { v: 'accueil' }; rendu(); };
+const start = d => { if (!d?.V) try { d = JSON.parse(sessionStorage.getItem('sahel-vue')); } catch {} const v = d?.V; if (['jour', 'parler', 'sujets', 'cours'].includes(d?.o)) onglet = d.o; if (v && VUES[v.v] && (P.niv || /quiz|scene|inscription|themes/.test(v.v))) V = v; if (V.v === 'jeu') V = { v: 'accueil' }; rendu(); vue(); };
 if (P.niv) monte();
 const hot = window.claude?.hot; hot?.snapshot?.(etat);
 if (hot?.ready) hot.ready(start); else start(hot?.data);
