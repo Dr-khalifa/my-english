@@ -40,7 +40,8 @@ const U = {
   carteQ: ['Comment dit-on en anglais ?', 'كيف نقولها بالإنجليزية؟'], voir: ['Voir la réponse', 'أظهر الجواب'], su: ['Je le savais', 'كنت أعرفها'], pasSu: ['À revoir', 'للمراجعة'], carteAide: ['Dites-le à voix haute avant de regarder.', 'قلها بصوت عالٍ قبل أن ترى الجواب.'], revFin: ['Révision terminée', 'انتهت المراجعة'], revFinS: ['Les mots difficiles reviendront demain, les autres plus tard.', 'ستعود الكلمات الصعبة غدًا والبقية لاحقًا.'],
   saisFaire: ['Ce que je sais faire en anglais', 'ما أستطيع فعله بالإنجليزية'], rienEnc: ['Faites une leçon ou une scène pour remplir cette liste.', 'أنجز درسًا أو موقفًا لتبدأ هذه القائمة.'],
   cert: ['Mon certificat {n}', 'شهادتي {n}'], certLock: ['Réussissez les examens de la classe {n} pour l’obtenir', 'انجح في امتحانات المستوى {n} للحصول عليها'], certOk: ['Il est prêt', 'إنها جاهزة'], certNom: ['Nom complet sur le certificat', 'الاسم الكامل على الشهادة'], certMod: ['Modifier le nom', 'تعديل الاسم'], certFaire: ['Créer le certificat', 'إنشاء الشهادة'], certDl: ['Enregistrer l’image', 'حفظ الصورة'], certAppui: ['Vous pouvez aussi garder le doigt sur l’image pour l’enregistrer.', 'يمكنك أيضًا الضغط مطولًا على الصورة لحفظها.'], certAtt: ['Il atteste la réussite de ce cours. Il ne remplace pas un examen officiel comme l’IELTS ou le TOEFL.', 'تثبت النجاح في هذه الدورة ولا تحل محل امتحان رسمي مثل IELTS أو TOEFL.'],
-  c1: ['Certificat de réussite', 'شهادة نجاح'], c2: ['décerné à', 'تُمنح إلى'], c3: ['pour la réussite des examens de la classe {n}', 'للنجاح في امتحانات المستوى {n}'], autreCl: ['Touchez une marche pour voir une autre classe.', 'اضغط على درجة لرؤية مستوى آخر.'], voirCl: ['Voir la classe', 'عرض المستوى'],
+  c1: ['Certificat de réussite', 'شهادة نجاح'], c2: ['décerné à', 'تُمنح إلى'], c3: ['pour la réussite des examens de la classe {n}', 'للنجاح في امتحانات المستوى {n}'], autreCl: ['6 classes, de A1 à C2. Touchez une marche pour ouvrir ses cours.', '6 مستويات من A1 إلى C2. اضغط على درجة لفتح دروسها.'], clSuiv: ['Continuer avec la classe {n}', 'تابع مع المستوى {n}'], clSuivS: ['{n} leçons vous attendent', '{n} دروس في انتظارك'],
+  ver: ['version {n}', 'الإصدار {n}'], verOk: ['à jour', 'محدَّث'], verQ: ['vérifier', 'تحقّق'], verOkT: ['Vous avez la dernière version : {n}.', 'لديك آخر إصدار: {n}.'], verCours: ['Nouvelle version trouvée, installation…', 'وُجد إصدار جديد، جارٍ التثبيت…'], verPret: ['Une nouvelle version est prête. Elle s’ouvrira dès que vous aurez fini.', 'إصدار جديد جاهز، وسيُفتح عندما تنتهي.'], verFait: ['Application mise à jour : version {n}.', 'تم تحديث التطبيق: الإصدار {n}.'], verNon: ['Impossible de vérifier sans connexion.', 'لا يمكن التحقق دون اتصال.'], voirCl: ['Voir la classe', 'عرض المستوى'],
   intro: ['Cours écrits et oraux, expliqués en français et en arabe.', 'دروس مكتوبة وشفوية مشروحة بالعربية والفرنسية.'],
   prenom: ['Votre prénom', 'اسمك'], but: ['Votre objectif', 'هدفك'],
   general: ['Anglais général', 'إنجليزية عامة'], medical: ['Anglais médical', 'إنجليزية طبية'],
@@ -448,7 +449,7 @@ const VUES = {
       return `<section><h2>${F(c.titre)}</h2><p class="muted" style="margin-bottom:14px">${F(c.sous)}</p>${c.avis ? `<p class="sm" style="font-weight:500;margin-bottom:14px">${F(c.avis)}</p>` : ''}
       ${c.lecons.map((l, i) => { const p = P.fait[l.id]; return `<button class="les ${p >= 60 ? 'fait' : l === s ? 'suiv' : ''}" style="--p:${p || 0}" data-a="lecon" data-x="${l.id}"><span>${i + 1}</span><span><b>${F(l.titre)}</b><small>${F(l.but)}</small></span><em>${p != null ? p + ' %' : ''}</em></button>`; }).join('')}
       <button class="les ${e?.ok ? 'fait' : ''}" style="--p:${e ? (e.e + e.o) / 2 : 0}" data-a="exam" data-x="${c.id}" ${o ? '' : 'disabled'}><span>★</span><span><b>${t('exam')}</b><small>${t(o ? 'examInfo' : 'examLock')}</small></span><em>${e ? Math.round((e.e + e.o) / 2) + ' %' : ''}</em></button></section>`;
-    }).join('')}${tab === 'A1' ? `<button class="les" data-a="cert" data-x="${classe()}" ${reussie(classe()) ? '' : 'disabled'}><span>${ICO.dipl}</span><span><b>${tn('cert', classe())}</b><small>${reussie(classe()) ? t('certOk') : tn('certLock', classe())}</small></span><em></em></button>` : ''}<p class="muted sm">${t('essai')}</p></div>${nav('cours')}`;
+    }).join('')}${tab === 'A1' ? `<button class="les" data-a="cert" data-x="${classe()}" ${reussie(classe()) ? '' : 'disabled'}><span>${ICO.dipl}</span><span><b>${tn('cert', classe())}</b><small>${reussie(classe()) ? t('certOk') : tn('certLock', classe())}</small></span><em></em></button>` : ''}${tab === 'A1' && NIV.indexOf(classe()) < 5 ? (z => `<button class="les suiv" style="--p:0" data-a="voirNiv" data-x="${z}"><span>${z}</span><span><b>${tn('clSuiv', z)}</b><small>${tn('clSuivS', COURS.filter(c => c.niv === z).reduce((n, c) => n + c.lecons.length, 0))}</small></span><em aria-hidden="true">${P.lang === 'ar' ? '←' : '→'}</em></button>`)(NIV[NIV.indexOf(classe()) + 1]) : ''}<p class="muted sm">${t('essai')}</p></div>${nav('cours')}`;
   },
 
   lecon: () => {
@@ -622,7 +623,7 @@ const vue = () => STATS.page(V.v === 'accueil' ? (P.niv ? onglet : 'bienvenue') 
 const rendu = neuve => {
   app.className = neuve ? 'neuf' + (/quiz|oral|cartes|lecon|sons|texte/.test(V.v) ? ' q' : '') : '';
   poseTheme(P.theme); app.style.setProperty('--z', [1, 1.12, 1.25][P.taille] || 1); document.documentElement.lang = P.lang; document.documentElement.dir = P.lang === 'ar' ? 'rtl' : 'ltr';
-  try { app.innerHTML = (VUES[V.v] || VUES.accueil)(); app.classList.toggle('avec', !!app.querySelector('.nav')); } catch (e) { console.error(e); V = { v: 'accueil' }; app.innerHTML = VUES.accueil(); }
+  try { app.innerHTML = (VUES[V.v] || VUES.accueil)(); app.classList.toggle('avec', !!app.querySelector('.nav')); piedVer(); } catch (e) { console.error(e); V = { v: 'accueil' }; app.innerHTML = VUES.accueil(); }
   try { sessionStorage.setItem('sahel-vue', JSON.stringify(etat())); } catch {}
   { const N = $('.nav'), b = N?.querySelector('[aria-current]'); if (b) { const i = document.createElement('i'), p = [b.offsetLeft, b.offsetTop, b.offsetWidth, b.offsetHeight]; i.className = 'cur'; i.style.cssText = `left:${p[0]}px;top:${p[1]}px;width:${p[2]}px;height:${p[3]}px`; N.prepend(i); if (navP && neuve && !calme.matches && i.animate) i.animate([{ transform: `translate(${navP[0] - p[0]}px,${navP[1] - p[1]}px)`, width: navP[2] + 'px' }, { transform: 'none', width: p[2] + 'px' }], { duration: 380, easing: 'cubic-bezier(.3,1.300,.5,1)' }); navP = p; } }
   if (V.v === 'flux') { fxSuivi(); if (V.i) $(`.fx[data-i="${V.i}"]`)?.scrollIntoView(); }
@@ -631,7 +632,27 @@ const rendu = neuve => {
   if (V.v === 'cert' && $('#cimg')) dessine().then(c => { const i = $('#cimg'); if (i && V.v === 'cert') i.src = c.toDataURL('image/png'); const b = $('#cdl'); if (b) b.hidden = !dl && !SITE; });
   if (neuve) { vue(); scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }); }
 };
-const va = (v, x = {}) => { silence(); V = { v, ...x }; rendu(true); jalons(); };
+const va = (v, x = {}) => { silence(); V = { v, ...x }; rendu(true); jalons(); if (majPrete && !OCCUPE.test(v)) recharge(); };
+// ---------- version et mise à jour automatique ----------
+const VER = '1.5', VERD = '30/12/2026', BUILD = document.querySelector('meta[name=build]')?.content || '';
+const OCCUPE = /quiz|oral|ecrire|scene$|jeu$|cartes|sons|lecon|cert/;
+let aJour = false, majPrete = '', vuA = 0;
+const piedVer = () => { // petite ligne en bas de chaque onglet
+  const m = app.querySelector('.main.avecnav'); if (!m) return; let e = m.querySelector('.ver'); if (!e) { e = document.createElement('p'); e.className = 'ver'; m.append(e); }
+  e.innerHTML = `<button data-a="verif" ${SITE ? '' : 'disabled'}><bdi>My English</bdi> · ${tn('ver', '<bdi>' + VER + '</bdi>')} · <bdi>${VERD}</bdi>${SITE && BUILD ? ` · <b>${t(aJour ? 'verOk' : 'verQ')}${aJour ? ' ✓' : ''}</b>` : ''}</button>`;
+};
+const recharge = () => { const n = majPrete; majPrete = ''; try { if (sessionStorage.getItem('sahel-maj') === n) return; sessionStorage.setItem('sahel-maj', n); } catch { return; } location.reload(); }; // une seule fois par version, jamais en boucle
+const installeMaj = b => { majPrete = b; if (performance.now() < 15e3 || !OCCUPE.test(V.v)) recharge(); else toast(t('verPret')); };
+const verifie = async dire => { // compare la version ouverte avec celle du site
+  if (!SITE || !BUILD) return; vuA = Date.now(); let x;
+  try { x = (await (await fetch('sw.js?t=' + vuA, { cache: 'no-store' })).text()).match(/VERSION = 'my-english-([\d.]+)-([0-9a-f]{10})'/); } catch {}
+  if (!x) { if (dire) toast(t('verNon')); return; }
+  if (x[2] === BUILD) { aJour = true; piedVer(); if (dire) toast(tn('verOkT', VER)); return; }
+  aJour = false; piedVer(); if (dire) { toast(t('verCours')); try { sessionStorage.removeItem('sahel-maj'); } catch {} }
+  const S = navigator.serviceWorker; if (!S) return installeMaj(x[2]);
+  const R = await S.getRegistration().catch(() => null); if (!R) return; await R.update().catch(() => {});
+  const nom = `my-english-${x[1]}-${x[2]}`; for (let i = 0; i < 120; i++) { if (!R.installing && !R.waiting && R.active?.state === 'activated' && await caches.match('complet', { cacheName: nom })) return installeMaj(x[2]); await new Promise(r => setTimeout(r, 500)); }
+};
 
 // ---------- déroulement ----------
 const testNiv = n => TEST[NIV[n]].map(prep);
@@ -791,6 +812,7 @@ const A = {
     V.vu = true; rendu(); bruit(V.juste ? 'ok' : 'ko'); if (V.juste) eclats($('.opt .ok') || $('.fb')); const f = $('[data-a=suite]'); f?.focus({ preventScroll: true }); f?.scrollIntoView({ block: 'nearest' });
   },
   suite: avance,
+  verif: () => verifie(true),
   fiche(x) { const de = V.v === 'lecon' ? { id: V.id, pg: V.pg || 0 } : V.de; va('fiche', { id: x, de }); },
   finDe() { const d = V.de; va('lecon', d || {}); },
   ficheGo() { va('quiz', { mode: 'gram', id: V.id, de: V.de, qs: mix(fiche(V.id).q.map((_, i) => parCle('g:' + V.id + ':' + i))), i: 0, bon: 0 }); },
@@ -846,7 +868,9 @@ if (hot?.ready) hot.ready(start); else start(hot?.data);
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; if (V.v === 'installe') rendu(); });
 addEventListener('appinstalled', () => { invite = null; if (V.v === 'installe') va('accueil'); });
 INST.pret.then(() => { if (V.v === 'installe') rendu(); });
-if (SITE) { addEventListener('offline', () => toast(t('horsLigne'))); if ('serviceWorker' in navigator && location.protocol === 'https:' || /^(localhost|127\.)/.test(location.hostname)) navigator.serviceWorker?.register('sw.js').catch(() => {}); }
+if (SITE) { addEventListener('offline', () => toast(t('horsLigne'))); if ('serviceWorker' in navigator && location.protocol === 'https:' || /^(localhost|127\.)/.test(location.hostname)) navigator.serviceWorker?.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+  try { if (sessionStorage.getItem('sahel-maj') === BUILD && BUILD) { sessionStorage.removeItem('sahel-maj'); setTimeout(() => toast(tn('verFait', VER)), 600); } } catch {}
+  setTimeout(verifie, 800); const revient = () => { if (!document.hidden && Date.now() - vuA > 3e5) verifie(); }; document.addEventListener('visibilitychange', revient); addEventListener('online', () => verifie()); setInterval(revient, 6e5); }
 (async () => {
   const use = n => Promise.resolve(window.claude?.use?.(n)).catch(() => null);
   use('downloads').then(x => { dl = x || null; const pg = document.getElementById('pgo'); if (pg) pg.hidden = !dl && !SITE; const b = document.getElementById('cdl'); if (b) b.hidden = !dl; });
